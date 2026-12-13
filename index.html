@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>포켓오토 · 배틀 로비</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2fff9;background:#091629;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{width:min(92%,670px);margin:auto;padding:clamp(32px,8vh,90px) 0}
+header{display:flex;align-items:center;justify-content:space-between;color:#abbed3;font-size:13px;font-weight:800;letter-spacing:1px;margin-bottom:14px}
+header b{color:#87f1ce}header b:before{content:"◆";margin-right:9px}
+section,details{border:1px solid #395172;border-radius:16px;overflow:hidden;background:#12253d}
+section{box-shadow:0 18px 60px #03091580;margin-bottom:26px}
+.hero{position:relative;text-align:center;background:#19314d;isolation:isolate;padding:52px 14px 116px}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+h1{font-size:clamp(46px,10vw,76px);line-height:1.2;margin:0;font-weight:1000;letter-spacing:-.08em;text-shadow:0 5px #24698c,0 9px #102747}
+.hero p{font-weight:700;letter-spacing:3px;font-size:14px;color:#b9fff3;margin:18px 0 0}
+.controls{padding:24px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+#status{font-size:18px;font-weight:800}#status:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffc975;margin-right:10px}
+.live #status:before{background:#63f9bc;box-shadow:0 0 12px #63f9bc}
+button,a{font:inherit;font-weight:750;text-decoration:none;border:0;cursor:pointer}
+button{font-size:14px;background:transparent;color:#b9d8ee;padding:8px}
+button:hover,summary:hover{color:#87f1ce}
+a{grid-column:1/-1;text-align:center;padding:14px;background:#77ebc0;color:#0d3033;box-shadow:0 4px #318674;font-size:19px;border-radius:9px}
+a:hover{filter:brightness(1.1)}a:not([href]){background:#314863;box-shadow:0 4px #21334b;color:#bbccde;cursor:default}
+#hint{margin:4px 0 0;color:#b4c8df;font-size:14px;grid-column:1/-1}
+details{margin:10px 0;border-radius:10px;color:#c4d8eb}summary{font-weight:750;padding:16px 22px;cursor:pointer;color:white}
+ol,ul{margin:0 22px 18px;padding-left:22px}li{margin:8px 0}footer{text-align:center;color:#91a8c3;font-size:13px;margin-top:26px}
+</style>
+<main>
+<header><b>POCKET AUTO</b>온라인 배틀 · BETA</header>
+<section>
+<div class="hero">
+<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#142452"/><stop offset=".62" stop-color="#385e92"/><stop offset="1" stop-color="#ffbc8e"/></linearGradient>
+<pattern id="stars" width="93" height="54" patternUnits="userSpaceOnUse"><path fill="#ffe6bc" d="M20 12h1v1h-1zM66 44h1v1h-1zM53 22h1v3h-1zM52 23h3v1h-3z"/></pattern>
+<g id="stand"><path fill="#1b3053" d="M0 76h18v6h22v7h18v7h27v5h24v7h21v32H0z"/>
+<path fill="#42789d" d="M0 85h24v5h18v4h14v4H38v-4H21v-5H0zM0 96h18v5h24v5h18v4H36v-4H16v-6H0z"/>
+<path fill="#ffe5ab" d="M7 81h6v2H7zM35 86h3v2h-3zM52 92h3v2h-3zM63 99h5v2h-5zM28 99h6v2h-6z"/>
+<path fill="#152746" d="M32 88V47h4v41zM22 40h24v13H22z"/><path stroke="#dcfffb" stroke-width="3" stroke-dasharray="3 2" d="M25 44h19M25 49h19"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h320v140H0z"/><path fill="url(#stars)" d="M0 0h320v90H0z"/>
+<path fill="#546288" d="M0 69h66v8h11v7h18v7h24v5h40v6h34v-8h13v-5h18v-8h12v-7h24v-6h60v60H0z"/>
+<use href="#stand"/><use href="#stand" transform="translate(320) scale(-1 1)"/>
+<ellipse cx="160" cy="143" rx="151" ry="36" fill="#17465a" stroke="#65bfbc" stroke-width="3"/>
+<ellipse cx="160" cy="143" rx="128" ry="29" fill="#236276" stroke="#44979d"/>
+<g fill="none" stroke="#68b6ba"><ellipse cx="160" cy="132" rx="34" ry="9"/><path d="M160 114v26M44 132h232"/></g>
+</svg>
+<h1>포켓오토</h1><p>8인 실시간 오토배틀</p></div>
+<div class="controls"><div role="status" id="status">서버 확인 중</div><button id="refresh">↻ 새로고침</button>
+<a id="play" aria-disabled="true">게임 시작</a><p id="hint">접속할 수 있는지 확인하고 있습니다.</p></div>
+</section>
+<details><summary>게임 방법</summary><ol>
+<li>게임을 열고 닉네임을 정하세요. 처음이라면 타이틀의 ‘첫 경기 튜토리얼’에서 연습할 수 있어요.</li>
+<li>방을 만들고 친구에게 방 코드를 공유하세요. 친구끼리만 플레이하려면 비밀번호를 설정하세요. 빈자리는 봇이 채웁니다.</li>
+<li>순서대로 첫 파트너를 고르고, 준비 단계에서 탐험과 훈련으로 팀을 키우세요. 박스에서 출전 팀으로 드래그하면 왼쪽부터 출전합니다.</li>
+<li>전투는 자동으로 진행됩니다. 라이프가 0이 되면 탈락하고 마지막까지 남은 트레이너가 우승합니다.</li></ol></details>
+<details><summary>패치 노트</summary><ul><li>첫 경기 튜토리얼에서 다섯 단계로 기본 규칙을 배울 수 있습니다.</li><li>최종 순위에서 참가자를 선택해 마지막 출전 팀과 누적 피해량, MVP를 확인할 수 있습니다.</li><li>서버 주소가 바뀌어도 이 페이지에서 게임을 시작할 수 있습니다.</li></ul></details>
+<footer>비공식 비영리 팬게임 · 서버 운영 중에만 플레이할 수 있습니다.</footer>
+</main>
+<script src="lobby.js"></script>
+</html>
